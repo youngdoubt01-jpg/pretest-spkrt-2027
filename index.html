@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pretest Entri SPKRT 2027 (VPKRT27-BL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --primary: #14532d;
+      --primary-hover: #0f3f22;
+      --primary-soft: #ecfdf5;
+      --accent: #c2593f;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 56px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #1e3a34 65%, #2b3533 100%);
+      color: #ffffff;
+      border: none;
+      padding: 32px 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 15px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
+    }
+
+    .mode-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .mode-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      background: var(--surface-soft);
+      transition: all 0.15s ease;
+    }
+
+    .mode-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .mode-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .mode-card span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 10%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .q-number {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .q-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 18px;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #9ca3af;
+      background: var(--surface-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .option-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+    }
+
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #f3f4f6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); border: 1px solid #a7f3d0; color: var(--ok-text); }
+    .feedback.bad { background: var(--bad-bg); border: 1px solid #fecaca; color: var(--bad-text); }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: #d1d5db;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .score-box {
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bbf7d0;
+      margin-bottom: 20px;
+    }
+
+    .score-num {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .tag.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .tag.bad { background: var(--bad-bg); color: var(--bad-text); }
+
+    .hidden { display: none; }
+    .err-msg { color: var(--bad-text); font-size: 13px; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="card hero">
+      <div class="badge">Pelatihan Petugas Pengolahan · VPKRT27-BL</div>
+      <h1>Pretest Entri SPKRT 2027</h1>
+      <p>Cek kesiapan pemahaman aturan kuesioner, pintasan Webentry, validasi Blok V, dan penanganan kode kualitas.</p>
+    </section>
+
+    <section id="startScreen" class="card">
+      <div class="grid-2">
+        <div>
+          <label class="field-label" for="namaInput">Nama Lengkap *</label>
+          <input id="namaInput" type="text" placeholder="Contoh: Rina Wijaya" />
+        </div>
+        <div>
+          <label class="field-label" for="wilayahInput">Asal Kabupaten / Kota *</label>
+          <input id="wilayahInput" type="text" placeholder="Contoh: Kota Jayapura" />
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <label class="field-label">Pilih Mode Pengerjaan</label>
+        <div class="mode-group">
+          <div class="mode-card active" data-mode="instant" onclick="selectMode('instant')">
+            <strong>Latihan + Pembahasan Langsung</strong>
+            <span>Jawaban dan penjelasan aturan muncul setelah tiap nomor dipilih.</span>
+          </div>
+          <div class="mode-card" data-mode="exam" onclick="selectMode('exam')">
+            <strong>Simulasi Ujian Akhir</strong>
+            <span>Skor dan pembahasan lengkap ditampilkan setelah 10 soal selesai.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="startError" class="err-msg">Silakan isi Nama Lengkap dan Asal Kabupaten/Kota terlebih dahulu.</div>
+
+      <div class="actions">
+        <span style="font-size: 13px; color: var(--muted);">10 soal pilihan ganda · 10 poin per soal</span>
+        <button class="btn btn-primary" onclick="startQuiz()">Mulai Pretest</button>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="card hidden">
+      <div class="topbar">
+        <span id="pesertaInfo">-</span>
+        <span id="counterInfo">Soal 1 dari 10</span>
+      </div>
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div id="qNumber" class="q-number">SOAL 01</div>
+      <h2 id="qTitle" class="q-title"></h2>
+      <div id="optionsBox" class="options"></div>
+      <div id="feedbackBox" class="feedback"></div>
+
+      <div class="actions">
+        <button id="prevBtn" class="btn btn-secondary" onclick="prevQuestion()">Sebelumnya</button>
+        <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">Berikutnya</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="card hidden">
+      <div class="score-box">
+        <div style="font-size: 13px; font-weight: 600; color: var(--muted);">SKOR AKHIR ANDA</div>
+        <div id="finalScore" class="score-num">0 / 100</div>
+        <div id="finalSummary" style="margin-top: 6px; font-size: 14px;"></div>
+      </div>
+
+      <div class="actions" style="margin-top: 0; margin-bottom: 20px;">
+        <button class="btn btn-primary" onclick="copyResult()">Salin Rekap Hasil</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">Ulangi Kuis</button>
+      </div>
+      <div id="copyStatus" style="font-size: 13px; color: var(--ok-text); margin-bottom: 14px;"></div>
+
+      <h3 style="margin: 0 0 12px; font-size: 17px;">Pembahasan 10 Soal</h3>
+      <div id="reviewList"></div>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Saat mengentri satu rumah tangga sampel dalam satu triwulan, berapa dokumen VPKRT27-BL yang harus diolah dan bagaimana cara pengolahan VPKRT27-P?",
+        options: [
+          "3 dokumen BL; VPKRT27-P lewat CAPI",
+          "1 dokumen BL; VPKRT27-P dientri di Webentry",
+          "3 dokumen BL; VPKRT27-P dicetak dari Webentry",
+          "2 dokumen BL; VPKRT27-P lewat CAPI"
+        ],
+        answer: 0,
+        explanation: "Satu rumah tangga sampel menghasilkan 3 dokumen BL per triwulan (BL-1, BL-2, BL-3), sedangkan VPKRT27-P dikirim lewat CAPI dan tidak dientri di Webentry."
+      },
+      {
+        q: "Seorang operator menemukan rincian Blok V pada dokumen BL yang menggunakan kode berawalan 01 dan 10. Apa tindakan yang tepat sesuai aturan modul?",
+        options: [
+          "Konfirmasi ke pengawas lewat Admin",
+          "Langsung mengganti kode menjadi 03 agar Clean",
+          "Tetap mengentri seperti tertulis di dokumen",
+          "Menghapus baris tersebut tanpa konfirmasi"
+        ],
+        answer: 0,
+        explanation: "Kode berawalan 01 (makanan, minuman, tembakau) dan 10 (restoran/makanan jadi) dilarang di BL; konfirmasikan ke pengawas lewat Admin dan jangan menebak kode."
+      },
+      {
+        q: "Dokumen VPKRT27-BL memunculkan pesan Warning (W-BL) karena ada anak masih sekolah tetapi tidak tercatat biaya pendidikan di Blok V. Bagaimana status dokumen dan penanganannya?",
+        options: [
+          "Tetap bisa Clean setelah Admin konfirmasi",
+          "Berstatus Error dan wajib diisi perkiraan biaya",
+          "Dokumen otomatis terkunci oleh sistem",
+          "Operator harus mengosongkan jenjang pendidikan di Blok IV"
+        ],
+        answer: 0,
+        explanation: "Warning (W-BL) menandakan hal yang tidak lazim dan tetap bisa berstatus Clean setelah dikonfirmasi oleh Admin dengan catatan."
+      },
+      {
+        q: "Kombinasi tombol pintas manakah yang paling tepat untuk menyimpan isian sekaligus menjalankan validasi, serta membuka daftar error saat ada kendala?",
+        options: [
+          "F12 atau Ctrl+S untuk validasi; F2 error",
+          "F9 untuk validasi; F1 daftar error",
+          "F5 untuk validasi; F3 daftar error",
+          "Ctrl+S untuk simpan tanpa validasi; Esc daftar error"
+        ],
+        answer: 0,
+        explanation: "F12 atau Ctrl+S digunakan untuk Simpan lalu Validasi, sedangkan F2 membuka daftar error (F9 menyimpan tanpa validasi, F3 mencari kode/petugas)."
+      },
+      {
+        q: "Pada rincian Blok I dan Blok V, tercatat jumlah baris Blok V pada rincian 1.11 adalah 25, tetapi baru 24 baris yang dientri. Langkah apa yang harus dilakukan?",
+        options: [
+          "Cek baris terlewat di dokumen lalu lengkapi",
+          "Ubah angka rincian 1.11 menjadi 24 agar cocok",
+          "Tambahkan 1 baris kosong di akhir Blok V",
+          "Abaikan karena sistem akan menghitung otomatis"
+        ],
+        answer: 0,
+        explanation: "Rincian 1.11 wajib sama dengan jumlah baris Blok V yang dientri; periksa baris yang terlewat atau ganda pada dokumen lalu lengkapi."
+      },
+      {
+        q: "Di Blok IV.2 tercatat asisten rumah tangga yang menginap, namun di Blok V belum ada rincian upah asisten RT. Aturan validasi mana yang berlaku?",
+        options: [
+          "Wajib ada kode 0462001 di Blok V",
+          "Wajib ada kode 0322013 di Blok V",
+          "Boleh kosong jika asisten baru bekerja",
+          "Cukup beri keterangan di Blok III tanpa entri Blok V"
+        ],
+        answer: 0,
+        explanation: "Jika ada asisten rumah tangga di Blok IV.2, wajib ada upah asisten di Blok V dengan kode komoditas 0462001 (0322013 adalah satpam)."
+      },
+      {
+        q: "Sebuah rumah tangga membeli motor bekas dengan nilai tercatat Rp750.000 pada dokumen BL. Bagaimana menyikapi nilai tersebut saat entri?",
+        options: [
+          "Cek dokumen dan kode, jangan ubah angka",
+          "Ubah nilai menjadi Rp1.000.000 sesuai batas minimal",
+          "Ganti kode menjadi sepeda agar tidak error",
+          "Hapus transaksi karena di bawah batas wajar"
+        ],
+        answer: 0,
+        explanation: "Nilai tersebut berada di bawah batas minimal Rp1 juta untuk motor bekas (0612002); periksa kembali dokumen dan kodenya, jangan mengubah angka sendiri."
+      },
+      {
+        q: "Apa yang terjadi jika kode kualitas 10 digit pada dokumen tidak cocok namanya di aplikasi atau belum tersedia di master?",
+        options: [
+          "Tanya pengawas; Admin beri kode sementara",
+          "Operator memilih kode lain yang harganya mirip",
+          "Operator membuat sendiri 3 huruf kode sementara",
+          "Kosongkan kolom kode lalu tekan F9"
+        ],
+        answer: 0,
+        explanation: "Kode yang meragukan ditanyakan ke pengawas, lalu Admin mengusulkan kualitas di master dan memberikan kode sementara kepada operator."
+      },
+      {
+        q: "Bagaimana aturan pengisian Kolom 8 (Cara perolehan) dan Kolom 10 (Keterangan) di Blok V, serta aturan khusus acara agama/adat (kode 1211023)?",
+        options: [
+          "Kolom 10 wajib jika 8=6; adat 1211023 pakai 5",
+          "Kolom 10 wajib jika 8=1; adat 1211023 pakai 1",
+          "Kolom 10 selalu opsional; adat 1211023 pakai 4",
+          "Kolom 10 wajib jika 8=3; adat 1211023 pakai 6"
+        ],
+        answer: 0,
+        explanation: "Kolom 10 (Keterangan) wajib diisi jika Kolom 8 bernilai 6 (Lainnya), dan acara agama/adat (1211023) memakai cara perolehan 5 (Diberikan ke pihak lain)."
+      },
+      {
+        q: "Jika koneksi internet terputus saat entri atau dokumen berstatus terkunci karena Blok V sudah ditransfer ke entri S, apa ketentuan yang berlaku?",
+        options: [
+          "Draft lokal tersimpan; Blok V ulang transfer S",
+          "Data hilang total; Blok V tidak bisa diedit lagi",
+          "Draft lokal tersimpan; transfer S tidak perlu diulang",
+          "Data server selalu dipilih; kunci dibuka operator"
+        ],
+        answer: 0,
+        explanation: "Saat internet putus, isian disimpan sementara di browser (draft lokal), dan jika Blok V diedit setelah transfer ke S, transfer di entri S wajib diulang."
+      }
+    ];
+
+    let mode = "instant";
+    let currentIndex = 0;
+    let selectedAnswers = Array(questions.length).fill(null);
+    let peserta = { nama: "", wilayah: "" };
+
+    function selectMode(selectedMode) {
+      mode = selectedMode;
+      document.querySelectorAll(".mode-card").forEach((el) => {
+        el.classList.toggle("active", el.dataset.mode === selectedMode);
+      });
+    }
+
+    function startQuiz() {
+      const nama = document.getElementById("namaInput").value.trim();
+      const wilayah = document.getElementById("wilayahInput").value.trim();
+      const err = document.getElementById("startError");
+
+      if (!nama || !wilayah) {
+        err.style.display = "block";
+        return;
+      }
+      err.style.display = "none";
+      peserta = { nama, wilayah };
+      currentIndex = 0;
+      selectedAnswers = Array(questions.length).fill(null);
+
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      document.getElementById("pesertaInfo").textContent = `${peserta.nama} · ${peserta.wilayah}`;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIndex];
+      const chosen = selectedAnswers[currentIndex];
+      const letters = ["A", "B", "C", "D"];
+
+      document.getElementById("counterInfo").textContent = `Soal ${currentIndex + 1} dari ${questions.length}`;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      document.getElementById("qNumber").textContent = `SOAL ${String(currentIndex + 1).padStart(2, "0")}`;
+      document.getElementById("qTitle").textContent = item.q;
+
+      const optionsBox = document.getElementById("optionsBox");
+      optionsBox.innerHTML = "";
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.type = "button";
+
+        if (mode === "exam" && chosen === idx) {
+          btn.classList.add("selected");
+        } else if (mode === "instant" && chosen !== null) {
+          btn.disabled = true;
+          if (idx === item.answer) btn.classList.add("correct");
+          if (idx === chosen && chosen !== item.answer) btn.classList.add("wrong");
+        }
+
+        btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => chooseOption(idx);
+        optionsBox.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.className = "feedback";
+      feedbackBox.innerHTML = "";
+
+      if (mode === "instant" && chosen !== null) {
+        const isCorrect = chosen === item.answer;
+        feedbackBox.classList.add("show", isCorrect ? "ok" : "bad");
+        feedbackBox.innerHTML = `<strong>${isCorrect ? "Tepat!" : "Kurang tepat."}</strong> ${item.explanation}`;
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === questions.length - 1 ? "Selesai & Lihat Skor" : "Berikutnya";
+    }
+
+    function chooseOption(idx) {
+      selectedAnswers[currentIndex] = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      let correctCount = 0;
+      questions.forEach((item, idx) => {
+        if (selectedAnswers[idx] === item.answer) correctCount++;
+      });
+
+      const score = correctCount * 10;
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      document.getElementById("finalScore").textContent = `${score} / 100`;
+      document.getElementById("finalSummary").textContent =
+        `${peserta.nama} (${peserta.wilayah}) · ${correctCount} dari ${questions.length} jawaban benar`;
+      document.getElementById("copyStatus").textContent = "";
+
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      questions.forEach((item, idx) => {
+        const userChoice = selectedAnswers[idx];
+        const isCorrect = userChoice === item.answer;
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <span class="tag ${isCorrect ? "ok" : "bad"}">${isCorrect ? "Benar (+10)" : "Perlu Ditinjau (0)"}</span>
+          <div style="font-weight: 600; margin-bottom: 6px;">${idx + 1}. ${item.q}</div>
+          <div style="font-size: 13.5px; margin-bottom: 4px;">
+            Jawaban Anda: <strong>${userChoice !== null ? `${letters[userChoice]}. ${item.options[userChoice]}` : "Belum dijawab"}</strong>
+          </div>
+          ${!isCorrect ? `<div style="font-size: 13.5px; color: var(--ok-text); margin-bottom: 6px;">Kunci jawaban: <strong>${letters[item.answer]}. ${item.options[item.answer]}</strong></div>` : ""}
+          <div style="font-size: 13px; color: var(--muted);">${item.explanation}</div>
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+
+    function copyResult() {
+      let correctCount = 0;
+      questions.forEach((item, idx) => {
+        if (selectedAnswers[idx] === item.answer) correctCount++;
+      });
+      const text = [
+        `Rekap Pretest Entri SPKRT 2027 (VPKRT27-BL)`,
+        `Nama: ${peserta.nama}`,
+        `Kab/Kota: ${peserta.wilayah}`,
+        `Skor: ${correctCount * 10}/100 (${correctCount}/${questions.length} benar)`
+      ].join("\n");
+
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copyStatus").textContent = "Rekap skor berhasil disalin ke clipboard.";
+      }).catch(() => {
+        document.getElementById("copyStatus").textContent = text;
+      });
+    }
+
+    function resetQuiz() {
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
